@@ -1,1 +1,474 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QuantumNest Bizz | Business Universe</title>
+<style>
+:root{
+ --bg:#0c0913;--surface:#171222;--surface2:#211a30;
+ --text:#f8f5ff;--muted:#aaa0ba;--accent:#a77aff;
+ --accent2:#ff9c58;--border:#332744;--good:#69d9a0;
+}
+[data-theme="white"]{
+ --bg:#f6f4fa;--surface:#fff;--surface2:#eeeaf5;
+ --text:#20182b;--muted:#71677e;--accent:#8050db;
+ --accent2:#e87834;--border:#ddd5e9;--good:#15965b;
+}
+[data-theme="black"]{
+ --bg:#050505;--surface:#101010;--surface2:#1b1b1b;
+ --text:#fff;--muted:#aaa;--accent:#fff;
+ --accent2:#aaa;--border:#303030;--good:#80d6a5;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--text);transition:.3s}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+header{
+ height:75px;display:flex;align-items:center;justify-content:space-between;
+ padding:0 6%;border-bottom:1px solid var(--border);
+ position:sticky;top:0;background:var(--bg);z-index:20;
+}
+.logo{font-size:19px;font-weight:900;letter-spacing:-.8px}
+.logo span{color:var(--accent)}
+.logo small{display:block;font-size:9px;letter-spacing:3px;color:var(--muted);margin-top:3px}
+nav{display:flex;align-items:center;gap:20px}
+nav button{border:0;background:none;color:var(--muted);font-size:12px}
+nav button:hover{color:var(--accent)}
+.btn{border:0;background:var(--accent);color:white;padding:11px 17px;border-radius:10px;font-weight:700}
+.btn:hover{filter:brightness(1.12);transform:translateY(-2px)}
+.btn.alt{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+.btn.orange{background:var(--accent2);color:#1b1010}
+.menu{display:none}
+main{max-width:1200px;margin:auto;padding:35px 5%}
+.page{display:none;animation:appear .4s ease}
+.page.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.hero{
+ min-height:350px;padding:65px 7%;border-radius:25px;
+ background:radial-gradient(circle at 80% 20%,#8151bd55,transparent 35%),
+ linear-gradient(120deg,#25143d,#171122 65%,#3d241c);
+ position:relative;overflow:hidden;display:flex;align-items:center;
+}
+.hero:after{
+ content:"";position:absolute;width:250px;height:250px;border-radius:50%;
+ border:1px solid #ffffff22;right:8%;top:50px;
+ box-shadow:0 0 70px #a77aff55,inset 0 0 70px #a77aff22;
+ animation:float 6s ease-in-out infinite;
+}
+@keyframes float{50%{transform:translateY(-18px) rotate(20deg)}}
+.hero-content{position:relative;z-index:1;max-width:620px}
+.eyebrow{color:var(--accent);font-size:11px;letter-spacing:3px;font-weight:800;margin-bottom:17px}
+h1{font-size:clamp(35px,6vw,65px);line-height:1.06;letter-spacing:-2px}
+h1 span{color:#c3a5ff}
+.hero p{color:#d3c9df;line-height:1.8;margin:20px 0;max-width:520px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:32px 0 17px}
+.section-head h2{font-size:21px}
+.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{
+ background:var(--surface);border:1px solid var(--border);
+ border-radius:17px;padding:22px;transition:.25s;
+}
+.card:hover{border-color:var(--accent);transform:translateY(-3px)}
+.card h3{font-size:16px;margin:12px 0 8px}
+.card p{font-size:13px;color:var(--muted);line-height:1.7}
+.icon{font-size:25px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:25px 0}
+.stat strong{display:block;font-size:28px;margin:12px 0 5px}
+.stat small{color:var(--muted)}
+.panel{background:var(--surface);border:1px solid var(--border);padding:22px;border-radius:17px;margin-bottom:17px}
+input,textarea,select{
+ width:100%;padding:12px;margin:7px 0 14px;background:var(--bg);
+ border:1px solid var(--border);border-radius:9px;color:var(--text);
+ outline:none;
+}
+textarea{min-height:100px;resize:vertical}
+label{font-size:12px;color:var(--muted)}
+.form{max-width:520px}
+.form h2{margin-bottom:18px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.row>*{flex:1}
+.list-item{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:12px;padding:15px 0;border-bottom:1px solid var(--border);
+}
+.list-item:last-child{border:0}
+.badge{font-size:10px;padding:5px 9px;border-radius:20px;background:var(--surface2);color:var(--accent)}
+.announcement{
+ padding:18px;margin:12px 0;border-radius:13px;
+ background:var(--surface2);border-left:3px solid var(--accent);
+ animation:announce .65s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes announce{
+ from{opacity:0;transform:translateY(20px) scale(.97)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+.announcement small{display:block;color:var(--muted);margin-top:9px}
+.unread-dot{display:inline-block;width:8px;height:8px;background:var(--accent2);border-radius:50%;margin-right:7px}
+.faq{border-bottom:1px solid var(--border);padding:17px 0}
+.faq summary{cursor:pointer;font-weight:700}
+.faq p{color:var(--muted);font-size:13px;line-height:1.7;margin-top:12px}
+.edit-pencil{border:1px solid var(--border);background:var(--surface2);color:var(--text);border-radius:8px;padding:7px 10px}
+.admin-banner{background:linear-gradient(110deg,#482b70,#24172f);padding:23px;border-radius:16px;margin-bottom:20px}
+footer{border-top:1px solid var(--border);padding:35px 6%;text-align:center;color:var(--muted);font-size:12px}
+footer strong{color:var(--accent)}
+.toast{
+ position:fixed;bottom:25px;right:20px;background:var(--surface2);
+ border:1px solid var(--accent);padding:14px 19px;border-radius:12px;
+ z-index:100;display:none;animation:announce .3s ease;
+}
+.modal-bg{
+ display:none;position:fixed;inset:0;background:#000b;z-index:80;
+ align-items:center;justify-content:center;padding:20px;
+}
+.modal-bg.open{display:flex}
+.modal{width:100%;max-width:440px;background:var(--surface);padding:25px;border:1px solid var(--border);border-radius:18px}
+.modal h2{margin-bottom:15px}
+.modal-actions{display:flex;gap:10px}
+@media(max-width:800px){
+ nav{display:none;position:absolute;top:75px;left:0;right:0;background:var(--surface);padding:20px;flex-direction:column;align-items:stretch;border-bottom:1px solid var(--border)}
+ nav.open{display:flex}
+ nav button{text-align:left;padding:10px}
+ .menu{display:block}
+ .grid{grid-template-columns:1fr 1fr}
+ .stats{grid-template-columns:1fr 1fr}
+ .hero{padding:45px 25px}
+ .hero:after{opacity:.3;right:-90px}
+}
+@media(max-width:500px){.grid{grid-template-columns:1fr}.hero{min-height:390px}main{padding:25px 16px}.section-head h2{font-size:18px}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">QUANTUM<span>NEST</span><small>BIZZ · BUSINESS UNIVERSE</small></div>
+ <nav id="nav">
+  <button onclick="go('home')">Home</button>
+  <button onclick="go('about')">About</button>
+  <button onclick="go('workspace')">Workspace</button>
+  <button onclick="go('announcements')">Announcements <span id="navUnread"></span></button>
+  <button onclick="go('faq')">FAQ</button>
+  <button onclick="go('contact')">Contact</button>
+  <button onclick="go('account')">Account</button>
+ </nav>
+ <div class="row" style="flex:initial">
+  <button class="btn alt menu" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+  <button class="btn" onclick="go('account')">Sign in</button>
+ </div>
+</header>
+
+<main>
+<section class="page active" id="home">
+ <div class="hero">
+  <div class="hero-content">
+   <div class="eyebrow">WELCOME TO THE BUSINESS UNIVERSE</div>
+   <h1>Build your business.<br><span>Unlock possibilities.</span></h1>
+   <p>One organised space for your business journey. Manage your ideas, customers, expenses and progress with QuantumNest Bizz.</p>
+   <div class="actions">
+    <button class="btn" onclick="go('account')">Get started →</button>
+    <button class="btn alt" onclick="go('about')">Discover QuantumNest</button>
+   </div>
+  </div>
+ </div>
+ <div class="section-head"><h2>Everything in one universe</h2><span class="badge">QUANTUMNEST BIZZ</span></div>
+ <div class="grid">
+  <div class="card"><div class="icon">▣</div><h3>Business management</h3><p>Keep your business records and workspace organised.</p></div>
+  <div class="card"><div class="icon">♙</div><h3>Customer directory</h3><p>Keep important customer information together.</p></div>
+  <div class="card"><div class="icon">↗</div><h3>Expense tracking</h3><p>Record and understand your business spending.</p></div>
+  <div class="card"><div class="icon">◈</div><h3>Progress overview</h3><p>View the activity recorded in your workspace.</p></div>
+  <div class="card"><div class="icon">◉</div><h3>Announcements</h3><p>Stay updated with news and workspace notices.</p></div>
+  <div class="card"><div class="icon">✦</div><h3>Made for possibilities</h3><p>A digital home for businesses with big ambitions.</p></div>
+ </div>
+ <div class="section-head"><h2>Latest announcements</h2><button class="edit-pencil" onclick="go('announcements')">View all →</button></div>
+ <div id="homeAnnouncements" class="panel"><p class="muted">No announcements have been published yet.</p></div>
+</section>
+
+<section class="page" id="about">
+ <div class="eyebrow">OUR COMPANY</div><h1>About <span>QuantumNest.</span></h1>
+ <p class="muted" style="max-width:700px;line-height:1.9;margin:20px 0">QuantumNest Bizz is a business organisation platform concept created to help businesses manage their operations in one digital workspace.</p>
+ <div class="grid">
+  <div class="card"><div class="icon">🎯</div><h3>Our mission</h3><p>Make business organisation more accessible and easier to understand.</p></div>
+  <div class="card"><div class="icon">🚀</div><h3>Our vision</h3><p>Build useful technology that helps people and businesses move forward.</p></div>
+  <div class="card"><div class="icon">💡</div><h3>Our approach</h3><p>Bring useful tools together in one clear and welcoming experience.</p></div>
+ </div>
+ <div class="section-head"><h2>Our story</h2></div>
+ <div class="panel"><p class="muted" id="companyStory" style="line-height:1.9">QuantumNest began with an idea: make technology useful for everyday business challenges. QuantumNest Bizz is part of that journey.</p></div>
+</section>
+
+<section class="page" id="workspace">
+ <div class="eyebrow">YOUR WORKSPACE</div><h1>Business <span>overview.</span></h1>
+ <p class="muted" style="margin-top:12px">Your saved workspace progress on this browser.</p>
+ <div class="stats">
+  <div class="card stat"><small>Businesses</small><strong id="businessCount">0</strong><small>Records created</small></div>
+  <div class="card stat"><small>Customers</small><strong id="customerCount">0</strong><small>Records created</small></div>
+  <div class="card stat"><small>Expenses</small><strong id="expenseCount">0</strong><small>Expense records</small></div>
+  <div class="card stat"><small>Total spending</small><strong id="expenseTotal">KSh 0</strong><small>Recorded expenses</small></div>
+ </div>
+ <div class="grid">
+  <div class="panel"><h3>Businesses</h3><button class="btn" style="margin-top:15px" onclick="addRecord('business')">+ Add business</button><div id="businessList"></div></div>
+  <div class="panel"><h3>Customers</h3><button class="btn" style="margin-top:15px" onclick="addRecord('customer')">+ Add customer</button><div id="customerList"></div></div>
+  <div class="panel"><h3>Expenses</h3><button class="btn" style="margin-top:15px" onclick="addRecord('expense')">+ Add expense</button><div id="expenseList"></div></div>
+ </div>
+</section>
+
+<section class="page" id="announcements">
+ <div class="eyebrow">WHAT'S NEW</div><h1>News & <span>announcements.</span></h1>
+ <p class="muted" style="margin:15px 0 25px">Updates from the QuantumNest Bizz team.</p>
+ <div id="announcementList"></div>
+ <div id="noAnnouncements" class="panel muted">There are no announcements yet. Check back soon!</div>
+ <button class="btn alt" onclick="markRead()" style="margin-top:15px">Mark all as read</button>
+</section>
+
+<section class="page" id="account">
+ <div class="panel form">
+  <div class="eyebrow">YOUR QUANTUMNEST ACCOUNT</div>
+  <h2 id="accountHeading">Welcome back.</h2>
+  <p class="muted" style="font-size:13px;margin-bottom:18px">Create a local demo profile or sign in on this browser.</p>
+  <label>Your name</label><input id="userName" placeholder="Enter your name">
+  <label>Email address</label><input id="userEmail" type="email" placeholder="you@example.com">
+  <label>Password</label><input id="userPassword" type="password" placeholder="Demo password">
+  <div class="row">
+   <button class="btn" onclick="createAccount()">Create account</button>
+   <button class="btn alt" onclick="signIn()">Sign in</button>
+  </div>
+  <p id="accountStatus" class="muted" style="margin-top:18px;font-size:12px">Demo accounts are stored only in this browser.</p>
+  <button class="edit-pencil" style="margin-top:15px" onclick="signOut()">Sign out</button>
+ </div>
+</section>
+
+<section class="page" id="faq">
+ <div class="eyebrow">HELP CENTRE</div><h1>Frequently asked <span>questions.</span></h1>
+ <div class="panel" style="margin-top:25px">
+  <details class="faq"><summary>What is QuantumNest Bizz?</summary><p>It is a business management platform concept for organising business records, customers, expenses and updates.</p></details>
+  <details class="faq"><summary>Can I create an account?</summary><p>This prototype includes a local demo account experience. Real secure accounts require a backend authentication service.</p></details>
+  <details class="faq"><summary>Can I access my records on another device?</summary><p>Not with this version. Records are stored in the browser. Cloud syncing will require a database and authentication.</p></details>
+  <details class="faq"><summary>How do I contact QuantumNest?</summary><p>Visit our contact page to use the email or WhatsApp links.</p></details>
+  <details class="faq"><summary>Is QuantumNest Bizz free?</summary><p>Pricing and subscription plans should be announced officially by the QuantumNest team.</p></details>
+  <details class="faq"><summary>How do I receive announcements?</summary><p>Open the announcements page to read updates and mark them as read.</p></details>
+ </div>
+</section>
+
+<section class="page" id="contact">
+ <div class="eyebrow">LET'S CONNECT</div><h1>Talk to <span>QuantumNest.</span></h1>
+ <p class="muted" style="margin:15px 0 25px">Questions, feedback or business enquiries? Reach out using the links below.</p>
+ <div class="grid">
+  <div class="card"><div class="icon">✉</div><h3>Email us</h3><p>Send the QuantumNest team an email.</p><a id="emailLink" href="mailto:YOUR_EMAIL@example.com" class="btn" style="display:inline-block;text-decoration:none;margin-top:15px">Send email</a></div>
+  <div class="card"><div class="icon">☏</div><h3>WhatsApp</h3><p>Start a conversation with the team.</p><a id="whatsappLink" href="https://wa.me/254700000000" target="_blank" class="btn" style="display:inline-block;text-decoration:none;margin-top:15px">Message us</a></div>
+ </div>
+</section>
+
+<section class="page" id="admin">
+ <div class="admin-banner"><div class="eyebrow">OWNER CONTROL CENTRE</div><h1 style="font-size:35px">Admin <span>Dashboard.</span></h1><p style="color:#e0d4f1;margin-top:10px">Manage your QuantumNest Bizz demo website.</p></div>
+ <div class="stats">
+  <div class="card stat"><small>Businesses</small><strong id="adminBusinesses">0</strong></div>
+  <div class="card stat"><small>Customers</small><strong id="adminCustomers">0</strong></div>
+  <div class="card stat"><small>Expenses</small><strong id="adminExpenses">0</strong></div>
+  <div class="card stat"><small>Announcements</small><strong id="adminAnnouncements">0</strong></div>
+ </div>
+ <div class="panel">
+  <div class="section-head"><h2>✏️ Website editor</h2><span class="badge">CONTENT CONTROL</span></div>
+  <label>Homepage headline</label><input id="editHeadline">
+  <label>Homepage description</label><textarea id="editDescription"></textarea>
+  <label>Company story</label><textarea id="editStory"></textarea>
+  <button class="btn" onclick="saveWebsite()">Save website changes</button>
+ </div>
+ <div class="panel">
+  <div class="section-head"><h2>📢 Announcements manager</h2></div>
+  <label>Announcement title</label><input id="announcementTitle" placeholder="What's new?">
+  <label>Announcement message</label><textarea id="announcementMessage" placeholder="Write your announcement..."></textarea>
+  <button class="btn orange" onclick="publishAnnouncement()">Publish announcement</button>
+  <div id="adminAnnouncementList" style="margin-top:15px"></div>
+ </div>
+ <div class="panel">
+  <h2>🎨 Appearance</h2><p class="muted" style="font-size:12px;margin:10px 0">Choose the website's theme.</p>
+  <div class="row">
+   <button class="btn" onclick="setTheme('purple')">Purple</button>
+   <button class="btn alt" onclick="setTheme('white')">White</button>
+   <button class="btn alt" onclick="setTheme('black')">Black</button>
+  </div>
+ </div>
+ <div class="panel">
+  <h2>Contact details</h2>
+  <label>Business email</label><input id="adminEmail" placeholder="your@email.com">
+  <label>WhatsApp number (international format, digits only)</label><input id="adminWhatsapp" placeholder="2547XXXXXXXX">
+  <button class="btn" onclick="saveContact()">Save contact details</button>
+ </div>
+ <div class="panel">
+  <h2>Owner tools</h2>
+  <p class="muted" style="font-size:12px;margin:10px 0">Export your local demo data for backup.</p>
+  <button class="btn alt" onclick="exportData()">Export data</button>
+  <button class="btn alt" onclick="adminLogout()">Exit admin</button>
+ </div>
+</section>
+</main>
+
+<footer>© 2027 <strong>QUANTUMNEST BIZZ</strong><br><br>Technology · Organisation · Possibility</footer>
+<div class="toast" id="toast"></div>
+
+<div class="modal-bg" id="adminModal">
+ <div class="modal">
+  <h2>Owner access</h2>
+  <p class="muted" style="font-size:12px;margin-bottom:15px">Prototype demonstration only. This is not secure authentication.</p>
+  <label>Demo admin password</label>
+  <input type="password" id="adminPassword" placeholder="Enter demo password">
+  <div class="modal-actions">
+   <button class="btn" onclick="adminLogin()">Continue</button>
+   <button class="btn alt" onclick="closeAdmin()">Cancel</button>
+  </div>
+ </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const get=(key,def)=>{try{return JSON.parse(localStorage.getItem('qn_'+key))??def}catch{return def}};
+const data={
+ businesses:get('businesses',[]),
+ customers:get('customers',[]),
+ expenses:get('expenses',[]),
+ announcements:get('announcements',[]),
+ users:get('users',[]),
+ read:get('read',[]),
+ site:get('site',{headline:'Build your business. Unlock possibilities.',description:'One organised space for your business journey. Manage your ideas, customers, expenses and progress with QuantumNest Bizz.',story:'QuantumNest began with an idea: make technology useful for everyday business challenges. QuantumNest Bizz is part of that journey.'}),
+ contact:get('contact',{email:'YOUR_EMAIL@example.com',whatsapp:'254700000000'})
+};
+let currentUser=get('currentUser',null);
+function persist(){
+ Object.keys(data).forEach(k=>localStorage.setItem('qn_'+k,JSON.stringify(data[k])));
+ render();
+}
+function toast(msg){$('toast').textContent=msg;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2600)}
+function go(id){
+ if(id==='admin'){openAdmin();return}
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ $(id).classList.add('active');
+ $('nav').classList.remove('open');
+ window.scrollTo({top:0,behavior:'smooth'});
+ if(id==='account'&&currentUser){$('accountHeading').textContent='Welcome, '+currentUser.name+'!'}
+}
+function setTheme(theme){
+ document.documentElement.dataset.theme=theme==='purple'?'':theme;
+ localStorage.setItem('qn_theme',theme);
+ toast(theme+' theme activated');
+}
+function addRecord(type){
+ let name=prompt(type==='business'?'Business name?':type==='customer'?'Customer name?':'Expense description?');
+ if(!name)return;
+ if(type==='business'){
+  let category=prompt('Business category?')||'General';
+  data.businesses.push({name,category});
+ }else if(type==='customer'){
+  let email=prompt('Customer email?')||'Not provided';
+  data.customers.push({name,email});
+ }else{
+  let amount=Number(prompt('Amount in KSh?'));
+  if(!Number.isFinite(amount)||amount<0){toast('Please enter a valid amount');return}
+  data.expenses.push({name,amount});
+ }
+ persist();toast('Record added successfully');
+}
+function createAccount(){
+ const name=$('userName').value.trim(),email=$('userEmail').value.trim(),password=$('userPassword').value;
+ if(!name||!email||password.length<4){toast('Enter your name, email and a demo password of at least 4 characters');return}
+ if(data.users.some(u=>u.email===email)){toast('Account already exists. Please sign in.');return}
+ data.users.push({name,email,password});currentUser={name,email};
+ localStorage.setItem('qn_currentUser',JSON.stringify(currentUser));
+ persist();$('accountStatus').textContent='Demo account created. Welcome!';
+ toast('Welcome to QuantumNest!');
+}
+function signIn(){
+ const email=$('userEmail').value.trim(),password=$('userPassword').value;
+ const user=data.users.find(u=>u.email===email&&u.password===password);
+ if(!user){toast('Demo account not found. Check your details.');return}
+ currentUser={name:user.name,email:user.email};
+ localStorage.setItem('qn_currentUser',JSON.stringify(currentUser));
+ $('accountStatus').textContent='Signed in as '+user.name;
+ toast('Welcome back!');
+}
+function signOut(){
+ currentUser=null;localStorage.removeItem('qn_currentUser');
+ $('accountStatus').textContent='You have signed out.';
+ toast('Signed out');
+}
+function publishAnnouncement(){
+ const title=$('announcementTitle').value.trim(),message=$('announcementMessage').value.trim();
+ if(!title||!message){toast('Add a title and message first');return}
+ data.announcements.unshift({id:Date.now(),title,message,date:new Date().toLocaleString()});
+ $('announcementTitle').value='';$('announcementMessage').value='';
+ persist();toast('Announcement published with animation!');
+}
+function markRead(){
+ data.read=data.announcements.map(a=>a.id);persist();toast('Announcements marked as read');
+}
+function saveWebsite(){
+ data.site={headline:$('editHeadline').value,description:$('editDescription').value,story:$('editStory').value};
+ persist();applyWebsite();toast('Website content updated');
+}
+function applyWebsite(){
+ const h=data.site.headline.split(' ');
+ $('home').querySelector('h1').innerHTML=escapeHTML(data.site.headline).replace(' ', '<br><span>')+'</span>';
+ $('home').querySelector('.hero p').textContent=data.site.description;
+ $('companyStory').textContent=data.site.story;
+ $('editHeadline').value=data.site.headline;
+ $('editDescription').value=data.site.description;
+ $('editStory').value=data.site.story;
+}
+function saveContact(){
+ data.contact.email=$('adminEmail').value.trim();
+ data.contact.whatsapp=$('adminWhatsapp').value.replace(/\D/g,'');
+ persist();applyContact();toast('Contact links updated');
+}
+function applyContact(){
+ $('adminEmail').value=data.contact.email;
+ $('adminWhatsapp').value=data.contact.whatsapp;
+ $('emailLink').href='mailto:'+data.contact.email;
+ $('whatsappLink').href='https://wa.me/'+data.contact.whatsapp;
+}
+function openAdmin(){$('adminModal').classList.add('open')}
+function closeAdmin(){$('adminModal').classList.remove('open')}
+function adminLogin(){
+ // DEMO ONLY: this password is visible in the page source.
+ // Replace with Supabase authentication before real deployment.
+ if($('adminPassword').value!=='QN-owner-demo-2027'){toast('Incorrect demo password');return}
+ closeAdmin();go('admin');toast('Welcome to the demo admin dashboard');
+}
+function adminLogout(){go('home');toast('Exited admin dashboard')}
+function exportData(){
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='quantumnest-backup.json';a.click();URL.revokeObjectURL(url);
+}
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function render(){
+ const total=data.expenses.reduce((s,e)=>s+Number(e.amount),0);
+ $('businessCount').textContent=data.businesses.length;
+ $('customerCount').textContent=data.customers.length;
+ $('expenseCount').textContent=data.expenses.length;
+ $('expenseTotal').textContent='KSh '+total.toLocaleString('en-KE');
+ $('adminBusinesses').textContent=data.businesses.length;
+ $('adminCustomers').textContent=data.customers.length;
+ $('adminExpenses').textContent=data.expenses.length;
+ $('adminAnnouncements').textContent=data.announcements.length;
+ const makeList=(items,fn)=>items.length?items.map(x=>'<div class="list-item"><span>'+escapeHTML(fn(x))+'</span><span class="badge">Saved</span></div>').join(''):'<p class="muted" style="font-size:12px;margin-top:14px">No records yet.</p>';
+ $('businessList').innerHTML=makeList(data.businesses,x=>x.name+' · '+x.category);
+ $('customerList').innerHTML=makeList(data.customers,x=>x.name+' · '+x.email);
+ $('expenseList').innerHTML=makeList(data.expenses,x=>x.name+' · KSh '+x.amount);
+ const unread=data.announcements.filter(a=>!data.read.includes(a.id)).length;
+ $('navUnread').textContent=unread?' ('+unread+')':'';
+ const announcementHTML=data.announcements.map(a=>'<div class="announcement"><span class="unread-dot" style="display:'+(data.read.includes(a.id)?'none':'inline-block')+'"></span><strong>'+escapeHTML(a.title)+'</strong><p style="font-size:13px;margin-top:9px;line-height:1.7">'+escapeHTML(a.message)+'</p><small>'+escapeHTML(a.date)+'</small></div>').join('');
+ $('announcementList').innerHTML=announcementHTML;
+ $('homeAnnouncements').innerHTML=data.announcements.length?data.announcements.slice(0,2).map(a=>'<div class="announcement"><strong>'+escapeHTML(a.title)+'</strong><p style="font-size:13px;margin-top:8px">'+escapeHTML(a.message)+'</p></div>').join(''):'<p class="muted">No announcements have been published yet.</p>';
+ $('noAnnouncements').style.display=data.announcements.length?'none':'block';
+ $('adminAnnouncementList').innerHTML=makeList(data.announcements,a=>a.title);
+}
+const savedTheme=localStorage.getItem('qn_theme')||'purple';
+setTheme(savedTheme);
+applyWebsite();applyContact();render();
+</script>
+</body>
+</html>
+
